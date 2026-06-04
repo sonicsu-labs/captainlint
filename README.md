@@ -1,14 +1,14 @@
 # ⚓ CaptainLint
 
-**DevRel Docs Style & Technical Terms Linter**
+**Welcome to a documentation/technical terms linter**
 
-A fully client-side Markdown linter built for Developer Relations teams. Catch brand term casing mistakes, exclusionary language, heading hierarchy issues, and formatting problems — all without sending your docs to a server.
+A fully client-side Markdown linter built for our team drafting social content, onboarding, and other technical documentation. Catch brand term casing mistakes, exclusionary language, heading hierarchy issues, and formatting problems — all without sending your docs to a server.
 
 ![CaptainLint Screenshot](screenshot.png)
 
-## ✨ Features
+## ✨ Specifics
 
-- **100% Client-Side** — Your docs never leave the browser. No API keys, no servers, no data leaks.
+- **100% Client-Side** — Your docs never leave the browser. No API keys, no servers, no data leaks. 
 - **Split Editor** — Write Markdown on the left, see a live preview and lint issues on the right.
 - **Quick Fix** — One-click corrections for brand terms, empathy language, and more.
 - **Fork & Customize** — Edit `devrel-linter.json` to add your own rules, then deploy your fork.
