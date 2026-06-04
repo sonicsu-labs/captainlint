@@ -1,0 +1,25 @@
+{
+  "rules": {
+    "brandTerms": [
+      { "pattern": "Github", "replacement": "GitHub", "flags": "g", "message": "Use correct casing: 'GitHub'" },
+      { "pattern": "\\bjavascript\\b", "replacement": "JavaScript", "flags": "gi", "message": "Use correct casing: 'JavaScript'" },
+      { "pattern": "\\b[Kk]8[Ss]\\b", "replacement": "Kubernetes", "flags": "g", "message": "Use the full name: 'Kubernetes'" },
+      { "pattern": "\\bapi\\b", "replacement": "API", "flags": "g", "message": "Use correct casing: 'API'" },
+      { "pattern": "Typescript", "replacement": "TypeScript", "flags": "g", "message": "Use correct casing: 'TypeScript'" },
+      { "pattern": "\\b[Nn]ode[Jj][Ss]\\b", "replacement": "Node.js", "flags": "g", "message": "Use correct formatting: 'Node.js'" },
+      { "pattern": "\\b[Mm]ac[Oo][Ss]\\b", "replacement": "macOS", "flags": "g", "message": "Use correct casing: 'macOS'" },
+      { "pattern": "\\bGolang\\b", "replacement": "Go", "flags": "g", "message": "Use the official name: 'Go' (not 'Golang')" }
+    ],
+    "empathyWords": [
+      { "word": "just", "message": "Avoid 'just' — it implies the task is simple for everyone." },
+      { "word": "simply", "message": "Avoid 'simply' — it can make readers feel inadequate if they struggle." },
+      { "word": "obviously", "message": "Remove 'obviously' — if it were obvious, you wouldn't need to document it." },
+      { "word": "easily", "message": "Avoid 'easily' — difficulty is subjective." },
+      { "word": "basically", "message": "Remove 'basically' — it adds no value and can feel condescending." },
+      { "word": "clearly", "message": "Remove 'clearly' — let the explanation speak for itself." },
+      { "word": "of course", "message": "Remove 'of course' — it assumes prior knowledge." }
+    ],
+    "headingHierarchy": true,
+    "rawUrlCheck": true
+  }
+}

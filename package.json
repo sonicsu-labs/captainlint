@@ -1,0 +1,14 @@
+{
+  "name": "captainlint",
+  "version": "1.0.0",
+  "description": "CaptainLint — DevRel Docs Style & Technical Terms Linter. A client-side Markdown linter for Developer Relations teams.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx -y vite --host 127.0.0.1",
+    "build": "npx -y vite build",
+    "preview": "npx -y vite preview --host 127.0.0.1"
+  },
+  "keywords": ["devrel", "linter", "markdown", "documentation", "style-guide"],
+  "license": "MIT"
+}

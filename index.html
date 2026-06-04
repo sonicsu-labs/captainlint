@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CaptainLint — DevRel Docs Style & Technical Terms Linter</title>
+  <meta name="description" content="A client-side Markdown linter for Developer Relations teams. Catch brand term casing, exclusionary language, heading hierarchy issues, and formatting problems — all without sending your docs to a server.">
+  <!-- TODO(security): For production deployment, move CSP to HTTP headers and add nonces for inline scripts if needed. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https:; connect-src 'self'; object-src 'none'; frame-ancestors 'none';">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header" id="app-header">
+    <div class="header-left">
+      <div class="logo">
+        <span class="logo-icon" aria-hidden="true">&#9875;</span>
+        <h1 class="logo-text">CaptainLint</h1>
+      </div>
+      <span class="header-tagline">DevRel Docs Linter</span>
+    </div>
+    <div class="header-right">
+      <div class="stats-group">
+        <div class="stats-badge stats-badge--error" id="stats-badge-errors">
+          <span class="stats-dot"></span>
+          <span>Errors</span>
+          <span class="stats-count" id="stat-errors">0</span>
+        </div>
+        <div class="stats-badge stats-badge--warning" id="stats-badge-warnings">
+          <span class="stats-dot"></span>
+          <span>Warnings</span>
+          <span class="stats-count" id="stat-warnings">0</span>
+        </div>
+        <div class="stats-badge stats-badge--info" id="stats-badge-info">
+          <span class="stats-dot"></span>
+          <span>Info</span>
+          <span class="stats-count" id="stat-info">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Editor Area -->
+  <main class="editor-container" id="editor-container">
+    <!-- Left Panel: Editor -->
+    <section class="panel panel-editor" id="panel-editor" aria-label="Markdown Editor">
+      <div class="panel-header">
+        <span class="panel-title">Markdown Editor</span>
+        <button class="fix-all-btn" id="fix-all-btn" style="display: none;" aria-label="Fix all auto-fixable issues">Fix All</button>
+      </div>
+      <div class="editor-area">
+        <div class="line-numbers" id="line-numbers" aria-hidden="true"></div>
+        <textarea
+          class="editor-textarea"
+          id="editor-textarea"
+          spellcheck="false"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          placeholder="Paste your Markdown here..."
+          aria-label="Markdown input editor"
+        ></textarea>
+      </div>
+    </section>
+
+    <!-- Right Panel: Preview & Issues -->
+    <section class="panel panel-results" id="panel-results" aria-label="Results Panel">
+      <div class="panel-header">
+        <div class="tab-bar" role="tablist" aria-label="Result tabs">
+          <button class="tab-btn tab-btn--active" data-tab="preview" role="tab" aria-selected="true" aria-controls="panel-preview" id="tab-preview">Preview</button>
+          <button class="tab-btn" data-tab="issues" role="tab" aria-selected="false" aria-controls="panel-issues" id="tab-issues">Issues</button>
+        </div>
+      </div>
+      <div class="tab-panel tab-panel--active" id="panel-preview" role="tabpanel" aria-labelledby="tab-preview">
+        <div class="preview-content" id="preview-content"></div>
+      </div>
+      <div class="tab-panel" id="panel-issues" role="tabpanel" aria-labelledby="tab-issues">
+        <div class="issues-list" id="issues-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer" id="app-footer">
+    <div class="footer-left">
+      <span class="footer-note">All processing happens locally — your docs never leave this browser.</span>
+    </div>
+    <div class="footer-right">
+      <button class="export-btn" id="copy-fixed-btn" aria-label="Copy auto-corrected Markdown to clipboard">
+        &#128203; Copy Fixed Markdown
+      </button>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
