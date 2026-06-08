@@ -76,6 +76,38 @@ export function getDefaultRules() {
       type: 'error',
       fix: 'Go',
     },
+    {
+      id: 'brand-jules-v1',
+      category: 'brand',
+      pattern: /\bJules v1\b/gi,
+      message: 'Use "Jules" instead of "Jules v1".',
+      type: 'warning',
+      fix: 'Jules',
+    },
+    {
+      id: 'brand-google-labs',
+      category: 'brand',
+      pattern: /\bGoogle Labs\b/gi,
+      message: 'Use current branding instead of "Google Labs".',
+      type: 'warning',
+      fix: 'Google',
+    },
+    {
+      id: 'brand-dual-run',
+      category: 'brand',
+      pattern: /\b(?!(?:Dual-Run)\b)[Dd][Uu][Aa][Ll][- ]?[Rr][Uu][Nn]\b/g,
+      message: 'Use correct casing: "Dual-Run".',
+      type: 'warning',
+      fix: 'Dual-Run',
+    },
+    {
+      id: 'taxonomy-goals',
+      category: 'taxonomy',
+      pattern: /\bGoals\b/g,
+      message: 'Use "Priorities" instead of "Goals".',
+      type: 'warning',
+      fix: 'Priorities',
+    },
 
     // ─── Developer Empathy (type: 'warning') ──────────────────────────
 
