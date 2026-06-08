@@ -307,7 +307,7 @@ body {
 
 
 /* ---------------------------------------------------------------------------
-   5. Stats Badges — Pill-shaped Severity Counters
+   5. Stats Badges — Pill-shaped Priority Counters
    --------------------------------------------------------------------------- */
 
 .stats-badge {
@@ -338,32 +338,32 @@ body {
 }
 
 /* Error badge */
-.stats-badge--error {
+.stats-badge--high {
   background: var(--color-error-bg);
   color: var(--color-error-dark);
   border: 1px solid var(--color-error-border);
 }
-.stats-badge--error .stats-badge__dot {
+.stats-badge--high .stats-badge__dot {
   background: var(--color-error);
 }
 
 /* Warning badge */
-.stats-badge--warning {
+.stats-badge--medium {
   background: var(--color-warning-bg);
   color: var(--color-warning-dark);
   border: 1px solid var(--color-warning-border);
 }
-.stats-badge--warning .stats-badge__dot {
+.stats-badge--medium .stats-badge__dot {
   background: var(--color-warning);
 }
 
 /* Info badge */
-.stats-badge--info {
+.stats-badge--low {
   background: var(--color-info-bg);
   color: var(--color-info-dark);
   border: 1px solid var(--color-info-border);
 }
-.stats-badge--info .stats-badge__dot {
+.stats-badge--low .stats-badge__dot {
   background: var(--color-info);
 }
 
@@ -842,7 +842,7 @@ body {
 
 
 /* ---------------------------------------------------------------------------
-   12. Issue Card — Severity-colored Cards with Animations
+   12. Issue Card — Priority-colored Cards with Animations
    --------------------------------------------------------------------------- */
 
 .issue-card {
@@ -882,27 +882,27 @@ body {
   background: var(--color-surface-hover);
 }
 
-/* Severity variants */
-.issue-card--error {
+/* Priority variants */
+.issue-card--high {
   border-left-color: var(--color-error);
 }
-.issue-card--error:hover {
+.issue-card--high:hover {
   border-color: var(--color-error-border);
   background: var(--color-error-bg);
 }
 
-.issue-card--warning {
+.issue-card--medium {
   border-left-color: var(--color-warning);
 }
-.issue-card--warning:hover {
+.issue-card--medium:hover {
   border-color: var(--color-warning-border);
   background: var(--color-warning-bg);
 }
 
-.issue-card--info {
+.issue-card--low {
   border-left-color: var(--color-info);
 }
-.issue-card--info:hover {
+.issue-card--low:hover {
   border-color: var(--color-info-border);
   background: var(--color-info-bg);
 }
@@ -936,8 +936,8 @@ body {
    13. Issue Metadata — Badges, Line Numbers, Categories
    --------------------------------------------------------------------------- */
 
-/* Severity badge */
-.issue-severity {
+/* Priority badge */
+.issue-priority {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -951,17 +951,17 @@ body {
   white-space: nowrap;
 }
 
-.issue-severity--error {
+.issue-priority--high {
   background: var(--color-error);
   color: var(--color-text-inverse);
 }
 
-.issue-severity--warning {
+.issue-priority--medium {
   background: var(--color-warning);
   color: #7A5A00;
 }
 
-.issue-severity--info {
+.issue-priority--low {
   background: var(--color-info);
   color: var(--color-text-inverse);
 }
@@ -1393,7 +1393,7 @@ body {
   background: var(--color-success);
 }
 
-.toast--error {
+.toast--high {
   background: var(--color-error);
 }
 
@@ -1627,7 +1627,7 @@ body {
     border-color: var(--color-primary-glow);
   }
 
-  .issue-severity--warning {
+  .issue-priority--medium {
     color: #1A1730;
   }
 
@@ -1740,13 +1740,13 @@ body {
   flex-shrink: 0;
 }
 
-.stats-badge--error .stats-dot {
+.stats-badge--high .stats-dot {
   background: var(--color-error);
 }
-.stats-badge--warning .stats-dot {
+.stats-badge--medium .stats-dot {
   background: var(--color-warning);
 }
-.stats-badge--info .stats-dot {
+.stats-badge--low .stats-dot {
   background: var(--color-info);
 }
 
