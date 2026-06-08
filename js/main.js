@@ -190,7 +190,7 @@ Check out the full documentation at https://docs.example.com/getting-started
 
 ### Deploying to Production
 
-You can easily deploy using Typescript and Golang utilities.
+Any competent engineer should be able to deploy using Typescript and Golang utilities.
 The MacOS version requires additional setup.
 
 Visit https://deploy.example.com for more details.
