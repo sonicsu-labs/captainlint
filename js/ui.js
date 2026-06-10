@@ -91,6 +91,15 @@ function buildIssueCard(issue, index, onQuickFix) {
   message.classList.add('issue-message');
   message.textContent = issue.message || '';
 
+  if (issue.meaning) {
+    const tooltipIcon = document.createElement('span');
+    tooltipIcon.classList.add('issue-tooltip');
+    tooltipIcon.textContent = ' \u2139\uFE0F'; // info emoji
+    tooltipIcon.setAttribute('data-tooltip', issue.meaning);
+    tooltipIcon.style.cursor = 'help';
+    message.appendChild(tooltipIcon);
+  }
+
   // --- Matched text ---
   const matchDiv = document.createElement('div');
   matchDiv.classList.add('issue-match');
@@ -103,7 +112,27 @@ function buildIssueCard(issue, index, onQuickFix) {
   card.appendChild(matchDiv);
 
   // --- Quick-fix button (only when a fix is available) ---
-  if (issue.fix !== null && issue.fix !== undefined) {
+  if (issue.alternatives && issue.alternatives.length > 0) {
+    const altContainer = document.createElement('div');
+    altContainer.classList.add('issue-alternatives');
+    altContainer.style.display = 'flex';
+    altContainer.style.gap = 'var(--space-2)';
+    altContainer.style.flexWrap = 'wrap';
+    altContainer.style.marginTop = 'var(--space-2)';
+
+    issue.alternatives.forEach(alt => {
+      const btn = document.createElement('button');
+      btn.classList.add('quick-fix-btn');
+      btn.textContent = alt;
+      btn.addEventListener('click', () => {
+        if (typeof onQuickFix === 'function') {
+          onQuickFix({ ...issue, fix: alt, length: issue.length });
+        }
+      });
+      altContainer.appendChild(btn);
+    });
+    card.appendChild(altContainer);
+  } else if (issue.fix !== null && issue.fix !== undefined) {
     const btn = document.createElement('button');
     btn.classList.add('quick-fix-btn');
     btn.textContent = issue.fix === '' ? 'Remove' : 'Quick Fix';

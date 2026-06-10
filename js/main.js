@@ -193,6 +193,8 @@ Check out the full documentation at https://docs.example.com/getting-started
 You can easily deploy using Typescript and Golang utilities.
 The MacOS version requires additional setup.
 
+Under the hood, our engine is killing it when processing these requests.
+
 Visit https://deploy.example.com for more details.
 `;
 

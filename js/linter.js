@@ -93,6 +93,8 @@ export function lintMarkdown(text, customRules = null) {
         message: rule.message,
         type: rule.type,
         fix: rule.fix,
+        meaning: rule.meaning,
+        alternatives: rule.alternatives,
       });
 
       // Guard against zero-length matches causing infinite loops
