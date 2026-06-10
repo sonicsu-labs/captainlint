@@ -19,6 +19,18 @@
       { "word": "clearly", "message": "Remove 'clearly' — let the explanation speak for itself." },
       { "word": "of course", "message": "Remove 'of course' — it assumes prior knowledge." }
     ],
+    "idioms": [
+      {
+        "idiom": "under the hood",
+        "meaning": "This metaphor describes internal architecture, but may be unclear to global audiences.",
+        "alternative_phrases": ["internally", "at the implementation level", "behind the scenes"]
+      },
+      {
+        "idiom": "killing it",
+        "meaning": "An idiom meaning 'doing very well' or 'succeeding', which can be confusing or inappropriate in technical contexts.",
+        "alternative_phrases": ["succeeding", "doing great", "performing exceptionally well"]
+      }
+    ],
     "headingHierarchy": true,
     "rawUrlCheck": true
   }
