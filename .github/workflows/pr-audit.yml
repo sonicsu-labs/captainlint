@@ -1,0 +1,34 @@
+name: Quality-First PR Audits
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  audit:
+    name: Run Audits
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build Application
+        run: npm run build
+
+      - name: Heading Hierarchy Audit
+        run: npm run audit:headings
+
+      - name: Lighthouse CI Audit
+        run: npm run audit:lighthouse
+        env:
+          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}

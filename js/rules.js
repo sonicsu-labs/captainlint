@@ -201,8 +201,19 @@ export function checkHeadingHierarchy(text) {
 
   let hasH1 = false;
   let hasH2 = false;
+  let inCodeBlock = false;
 
   for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (line.startsWith('```')) {
+      inCodeBlock = !inCodeBlock;
+      continue;
+    }
+
+    if (inCodeBlock) {
+      continue;
+    }
+
     const match = lines[i].match(/^(#{1,6})\s/);
     if (!match) {
       continue;
