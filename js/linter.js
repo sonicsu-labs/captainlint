@@ -63,7 +63,7 @@ function getLineAndColumn(text, offset) {
  *
  * @param {string} text - The raw markdown source.
  * @param {Array|null} customRules - Optional replacement rule set.
- * @returns {Array<{id: string, category: string, line: number, column: number, length: number, match: string, message: string, type: string, fix: string|null}>}
+ * @returns {Array<{id: string, category: string, line: number, column: number, length: number, match: string, message: string, priority: string, fix: string|null}>}
  */
 export function lintMarkdown(text, customRules = null) {
   const rules = customRules ?? getDefaultRules();
@@ -91,7 +91,7 @@ export function lintMarkdown(text, customRules = null) {
         length: m[0].length,
         match: m[0],
         message: rule.message,
-        type: rule.type,
+        priority: rule.priority,
         fix: rule.fix,
       });
 
@@ -113,7 +113,7 @@ export function lintMarkdown(text, customRules = null) {
       length: 0,
       match: '',
       message: h.message,
-      type: h.type,
+      priority: h.priority,
       fix: null,
     });
   }

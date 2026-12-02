@@ -9,13 +9,13 @@
  */
 
 /**
- * Severity labels mapped to their display strings.
+ * Priority labels mapped to their display strings.
  * @enum {string}
  */
-const SEVERITY_LABELS = {
-  error: 'ERROR',
-  warning: 'WARNING',
-  info: 'INFO',
+const PRIORITY_LABELS = {
+  high: 'HIGH PRIORITY',
+  medium: 'MEDIUM PRIORITY',
+  low: 'LOW PRIORITY',
 };
 
 /**
@@ -47,7 +47,7 @@ function truncate(text, maxLength) {
  * Build a single issue card element.
  *
  * @param {Object} issue - The lint issue descriptor.
- * @param {string} issue.type - Severity: 'error' | 'warning' | 'info'.
+ * @param {string} issue.priority - Priority: 'error' | 'warning' | 'info'.
  * @param {number} issue.line - 1-based line number.
  * @param {string} issue.category - Rule category label.
  * @param {string} issue.message - Human-readable issue message.
@@ -62,7 +62,7 @@ function truncate(text, maxLength) {
 function buildIssueCard(issue, index, onQuickFix) {
   // Root card
   const card = document.createElement('div');
-  card.classList.add('issue-card', `issue-card--${issue.type}`);
+  card.classList.add('issue-card', `issue-card--${issue.priority}`);
   card.setAttribute('data-issue-index', String(index));
   card.style.animationDelay = index * ANIMATION_STAGGER_MS + 'ms';
 
@@ -70,9 +70,9 @@ function buildIssueCard(issue, index, onQuickFix) {
   const header = document.createElement('div');
   header.classList.add('issue-card-header');
 
-  const severity = document.createElement('span');
-  severity.classList.add('issue-severity', `issue-severity--${issue.type}`);
-  severity.textContent = SEVERITY_LABELS[issue.type] || issue.type.toUpperCase();
+  const priority = document.createElement('span');
+  priority.classList.add('issue-priority', `issue-priority--${issue.priority}`);
+  priority.textContent = PRIORITY_LABELS[issue.priority] || issue.priority.toUpperCase();
 
   const lineSpan = document.createElement('span');
   lineSpan.classList.add('issue-line');
@@ -82,7 +82,7 @@ function buildIssueCard(issue, index, onQuickFix) {
   category.classList.add('issue-category');
   category.textContent = issue.category || '';
 
-  header.appendChild(severity);
+  header.appendChild(priority);
   header.appendChild(lineSpan);
   header.appendChild(category);
 
@@ -172,23 +172,23 @@ export function renderEmptyState(hasText) {
  * to any counter whose value is greater than zero.
  *
  * @param {Array<Object>} issues - Array of issue descriptors. Each must have
- *     a `type` property of 'error', 'warning', or 'info'.
+ *     a `priority` property of 'high', 'medium', or 'low'.
  */
 export function updateStats(issues) {
-  const counts = { error: 0, warning: 0, info: 0 };
+  const counts = { high: 0, medium: 0, low: 0 };
 
   if (Array.isArray(issues)) {
     for (const issue of issues) {
-      if (issue && issue.type in counts) {
-        counts[issue.type]++;
+      if (issue && issue.priority in counts) {
+        counts[issue.priority]++;
       }
     }
   }
 
   const mapping = [
-    { id: 'stat-errors', key: 'error' },
-    { id: 'stat-warnings', key: 'warning' },
-    { id: 'stat-info', key: 'info' },
+    { id: 'stat-high', key: 'high' },
+    { id: 'stat-medium', key: 'medium' },
+    { id: 'stat-low', key: 'low' },
   ];
 
   for (const { id, key } of mapping) {
