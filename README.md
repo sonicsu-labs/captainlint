@@ -29,13 +29,13 @@ A fully client-side Markdown linter built for our team drafting social content, 
 Since this is a static site, you can use any HTTP server:
 
 ```bash
-# Option 1: Python
+### Option 1: Python
 python3 -m http.server 8000
 
-# Option 2: Node.js (npx, no install needed)
+### Option 2: Node.js (npx, no install needed)
 npx -y serve .
 
-# Option 3: Vite dev server
+### Option 3: Vite dev server
 npx -y vite --host 127.0.0.1
 ```
 

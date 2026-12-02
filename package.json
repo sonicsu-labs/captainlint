@@ -7,8 +7,21 @@
   "scripts": {
     "dev": "npx -y vite --host 127.0.0.1",
     "build": "npx -y vite build",
-    "preview": "npx -y vite preview --host 127.0.0.1"
+    "preview": "npx -y vite preview --host 127.0.0.1",
+    "audit:lhci": "lhci autorun",
+    "audit:headings": "node scripts/audit-headings.js",
+    "audit": "npm run audit:headings && npm run audit:lhci"
   },
-  "keywords": ["devrel", "linter", "markdown", "documentation", "style-guide"],
-  "license": "MIT"
+  "keywords": [
+    "devrel",
+    "linter",
+    "markdown",
+    "documentation",
+    "style-guide"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@lhci/cli": "^0.15.1",
+    "vite": "^8.0.16"
+  }
 }
