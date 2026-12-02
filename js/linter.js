@@ -3,6 +3,7 @@
  * Pure functions, no DOM manipulation.
  */
 
+import nlp from 'compromise';
 import { getDefaultRules, checkHeadingHierarchy } from './rules.js';
 
 /**
@@ -114,6 +115,43 @@ export function lintMarkdown(text, customRules = null) {
       match: '',
       message: h.message,
       type: h.type,
+      fix: null,
+    });
+  }
+
+  // --- NLP Tone Analysis (run on stripped text) ---
+  const doc = nlp(stripped);
+  
+  // 1. Exclusionary/Gatekeeping language
+  const exclusionaryMatches = doc.match('(any|every|a)? competent #Noun').out('offsets');
+  for (const match of exclusionaryMatches) {
+    const { line, column } = getLineAndColumn(stripped, match.offset.start);
+    issues.push({
+      id: 'empathy-exclusionary',
+      category: 'empathy',
+      line,
+      column,
+      length: match.offset.length,
+      match: match.text,
+      message: 'This phrasing assumes a baseline of competence that can feel exclusionary. Focus on actionable steps instead of developer prerequisites.',
+      type: 'warning',
+      fix: null,
+    });
+  }
+
+  // 2. Imperative Tone
+  const imperativeMatches = doc.verbs().isImperative().out('offsets');
+  for (const match of imperativeMatches) {
+    const { line, column } = getLineAndColumn(stripped, match.offset.start);
+    issues.push({
+      id: 'empathy-imperative',
+      category: 'empathy',
+      line,
+      column,
+      length: match.offset.length,
+      match: match.text,
+      message: 'This imperative verb can sound demanding or overly authoritative. Consider using a more collaborative or descriptive phrasing if appropriate.',
+      type: 'warning',
       fix: null,
     });
   }
